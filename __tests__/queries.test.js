@@ -43,6 +43,42 @@ describe( 'Database query testing for database team', () =>
         expect( data ).toBeInstanceOf( Array );
     } );
 
+    it( 'Query to load funding requests that are not Completed for a particular investor', async () =>
+        {
+            const query = {};
+            query.status = { $in: ['Pending', 'Rejected'] };
+            query['startup._id'] = 'i2';
+
+            const fundingRequest = db.collection( FR ).find(query);    
+            const data = await fundingRequest.toArray();
+            console.log( data );
+    
+            expect( data ).toBeInstanceOf( Array );
+        } );
+
+    it( 'Query to load funding requests that are not Completed and deadline has not passed yet', async () =>
+        {
+            const query = {};
+            query.status = { $in: ['Pending', 'Rejected'] };
+            date_today= "2013-09-12T20:15:31Z";//assuming that today's date is 12th Sept 2023.
+            query.deadline_date= { $gte: date_today};
+            const fundingRequest = db.collection( FR ).find(query);    
+            const data = await fundingRequest.toArray();
+            console.log( data );
+    
+            expect( data ).toBeInstanceOf( Array );
+        } );
+        
+    it( 'Query to load all investors', async () =>
+        {
+            const query = {account_type: 'Investor'}
+            const fundingRequest = db.collection( USERS ).find(query);
+    
+            const data = await fundingRequest.toArray();
+            console.log( data );
+    
+            expect( data ).toBeInstanceOf( Array );
+        } );
 
 } );
 
