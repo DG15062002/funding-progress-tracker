@@ -34,6 +34,15 @@ export const Card = styled.div`
   }
 `;
 
+export const TableCard = styled(Card)`
+  background: #e6ffe6; /* Light green background for table card */
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  overflow-x : auto;
+  overflow-y : auto; 
+`;
+
 export const Title = styled.h2`
   margin-top: 0;
   font-size: 2.5em; 
@@ -41,4 +50,40 @@ export const Title = styled.h2`
   text-align: center;
   line-height: 1.2;
   margin-bottom: 20px; 
+`;
+
+export const StyledTableWrapper = styled.div`
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  display: block; 
+`;
+
+export const StyledTable = styled.table`
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid #4CAF50; 
+`;
+
+export const StyledTh = styled.th`
+  padding: 12px;
+  background-color: #4CAF50;
+  border: 1px solid #ddd;
+  color: black;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer; /* Indicate that the element is interactive */
+  transition: background-color 0.3s, color 0.3s; /* Smooth transition for hover effect */
+  
+  &:hover {
+    background-color: #45a049; /* Darker green for hover effect */
+    color: #fff; /* Change text color if needed */
+  }
+`;
+
+export const StyledTd = styled.td`
+  padding: 10px;
+  border: 1px solid #4CAF50; 
+  text-align: center; 
 `;

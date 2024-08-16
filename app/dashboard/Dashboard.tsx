@@ -1,6 +1,7 @@
 "use client";
 import React from 'react';
-import { DashboardContainer, Card, Title } from './DashboardStyles';
+import { DashboardContainer, Card, TableCard, Title } from './DashboardStyles';
+import TableComponent from './TableComponent';
 
 const Dashboard: React.FC = () => {
   return (
@@ -13,10 +14,10 @@ const Dashboard: React.FC = () => {
         <Title>Card 2</Title>
         <p>This is the content for the second card.</p>
       </Card>
-      <Card>
-        <Title>Card 3</Title>
-        <p>This is the content for the third card.</p>
-      </Card>
+      <TableCard>
+        <Title>Funding Request Feed</Title>
+        <TableComponent />
+      </TableCard>
       <Card>
         <Title>Card 4</Title>
         <p>This is the content for the fourth card.</p>
