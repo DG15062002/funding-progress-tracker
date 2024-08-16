@@ -86,4 +86,5 @@ export const StyledTd = styled.td`
   padding: 10px;
   border: 1px solid #4CAF50; 
   text-align: center; 
+  color : #333;
 `;
