@@ -5,10 +5,9 @@ const TableComponent: React.FC = () => {
   const [data, setData] = useState<any[]>([]);
   
   useEffect(() => {
-      // Fetch data from the server
       const fetchData = async () => {
           try {
-              const response = await fetch('/api/dashboard'); // Adjust the endpoint as needed
+              const response = await fetch('/api/dashboard');
               const result = await response.json();
               setData(result);
           } catch (error) {
