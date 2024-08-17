@@ -4,7 +4,7 @@
  * Schema for the non-relational Database
  */
 
-import { Document, WithId } from "mongodb";
+import { Document, WithId } from 'mongodb';
 
 export interface UserEmbed {
     _id: string | undefined;
@@ -27,8 +27,8 @@ export interface FundingRequest {
     amount_requested: number;
     status: 'Pending' | 'Completed' | 'Rejected';
     description: string;
-    request_date: Date;
-    deadline_date: Date;
+    request_date: Date | string;
+    deadline_date: Date | string;
     investor_comments: string;
 }
 
@@ -42,4 +42,32 @@ export const safelyFilterEmbeds = (doc: WithId<Document>) => {
     delete buffer?.investor?.password;
     delete buffer?.startup?.password;
     return buffer as FundingRequest;
+};
+
+/**
+ * Update - Ash - Safely export dates to mongodb
+ */
+export const safelyExportDates = (doc: FundingRequest) => {
+    let buffer: FundingRequest = Object.assign({}, doc);
+    if (buffer.request_date instanceof Date && buffer.request_date) {
+        buffer.request_date = buffer.request_date.toISOString();
+    }
+    if (buffer.deadline_date instanceof Date && buffer.deadline_date) {
+        buffer.deadline_date = buffer.deadline_date.toISOString();
+    }
+    return buffer;
+};
+
+/**
+ * Update - Ash - Safely import dates to JS
+ */
+export const safelyImportDates = (doc: FundingRequest) => {
+    let buffer: FundingRequest = Object.assign({}, doc);
+    if (typeof buffer.request_date === 'string') {
+        buffer.request_date = new Date(doc.request_date);
+    }
+    if (typeof buffer.deadline_date === 'string') {
+        buffer.deadline_date = new Date(doc.deadline_date);
+    }
+    return buffer;
 };
