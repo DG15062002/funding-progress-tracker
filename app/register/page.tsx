@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import styles from './register.module.css';
 
 export default function Register() {
     const [name, setName] = useState('');
@@ -40,44 +41,68 @@ export default function Register() {
     };
 
     return (
-        <div className="form-container">
-            <h1>Register</h1>
-            <form onSubmit={handleRegister}>
-                <input
-                    type="text"
-                    placeholder="Name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                />
-                <input
-                    type="email"
-                    placeholder="Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                />
-                <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                />
-                <input
-                    type="password"
-                    placeholder="Re-enter Password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    required
-                />
-                <select value={userType} onChange={(e) => setUserType(e.target.value)}>
-                    <option value="investor">Investor</option>
-                    <option value="startup">Startup</option>
-                </select>
-                <button type="submit">Register</button>
-            </form>
-            <p className="message">{message}</p>
+        <div className="flex items-center justify-center min-h-screen bg-gray-100">
+            <div className={styles['form-container']}>
+                <h1 className={styles['title']}>Register</h1>
+                <form
+                    onSubmit={handleRegister}
+                    className={styles['form']}
+                >
+                    <input
+                        type="text"
+                        placeholder="Name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        required
+                        className={styles['input']}
+                    />
+                    <input
+                        type="email"
+                        placeholder="Email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                        className={styles['input']}
+                    />
+                    <input
+                        type="password"
+                        placeholder="Password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        required
+                        className={styles['input']}
+                    />
+                    <input
+                        type="password"
+                        placeholder="Re-enter Password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        required
+                        className={styles['input']}
+                    />
+                    <select
+                        value={userType}
+                        onChange={(e) => setUserType(e.target.value)}
+                        className={styles['select']}
+                    >
+                        <option value="investor">Investor</option>
+                        <option value="startup">Startup</option>
+                    </select>
+                    <button
+                        type="submit"
+                        className={styles['button']}
+                    >
+                        Register
+                    </button>
+                </form>
+                <p className={styles['message']}>{message}</p>
+                <p>
+                    Already have an account?{' '}
+                    <Link href="/login">
+                        <a className={styles['link']}>Login here</a>
+                    </Link>
+                </p>
+            </div>
         </div>
     );
 }
