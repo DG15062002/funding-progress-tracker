@@ -2,13 +2,13 @@
 import React from 'react';
 import { DashboardContainer, Card, TableCard, Title } from './DashboardStyles';
 import TableComponent from './TableComponent';
+import FundingStatsCard from './FundingStatsCard'
 
 const Dashboard: React.FC = () => {
     return (
         <DashboardContainer>
             <Card>
-                <Title>Card 1</Title>
-                <p>This is the content for the first card.</p>
+                <FundingStatsCard></FundingStatsCard>
             </Card>
             <Card>
                 <Title>Card 2</Title>
