@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import jwt from 'jsonwebtoken';
+import * as jose from 'jose';
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
     const token = request.cookies.get('token')?.value;
 
     // Bug fix: infinite loop in redirection
@@ -25,7 +25,13 @@ export function middleware(request: NextRequest) {
     }
 
     try {
-        jwt.verify(token, JWT_SECRET as string);
+        const { payload, protectedHeader } = await jose.jwtVerify(
+            token,
+            new TextEncoder().encode(JWT_SECRET as string),
+        );
+
+        console.log(payload, protectedHeader);
+
         console.log('Token is valid, proceeding to next middleware or route.');
         return NextResponse.next();
     } catch (error) {
