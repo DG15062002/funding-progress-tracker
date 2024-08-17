@@ -18,6 +18,7 @@ export interface UserEmbed {
  */
 export interface User extends UserEmbed {
     password: string;
+    created_at?: Date;
 }
 
 export interface FundingRequest {

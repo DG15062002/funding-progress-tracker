@@ -5,6 +5,7 @@ import clientPromise from '@/app/lib/mongodb';
 
 const DB = process.env.MONGODB_DATABASE;
 const JWT_SECRET = process.env.JWT_SECRET;
+const USERS = process.env.DATABASE_USERS_COLLECTION;
 
 export async function POST(request: Request) {
     const { email, password } = await request.json();
@@ -13,7 +14,7 @@ export async function POST(request: Request) {
         const client = await clientPromise;
         const db = client.db(DB);
 
-        const user = await db.collection('users').findOne({ email });
+        const user = await db.collection(USERS).findOne({ email });
 
         if (!user) {
             return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
@@ -34,7 +35,7 @@ export async function POST(request: Request) {
             { expiresIn: '1h' }
         );
 
-        const response = NextResponse.json({ message: 'Login successful' });
+        const response = NextResponse.json({ message: 'Login successful!' });
         response.cookies.set('token', token, {
             httpOnly: true,
             maxAge: 60 * 60, // 1 hour

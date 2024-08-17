@@ -1,8 +1,10 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import clientPromise from '@/app/lib/mongodb';
+import { User } from '@/app/types/database';
 
 const DB = process.env.MONGODB_DATABASE;
+const USERS = process.env.DATABASE_USERS_COLLECTION;
 
 export async function POST(request: Request) {
     const { name, email, password, userType } = await request.json();
@@ -11,23 +13,23 @@ export async function POST(request: Request) {
         const client = await clientPromise;
         const db = client.db(DB);
 
-        const existingUser = await db.collection('users').findOne({ email });
+        const existingUser = await db.collection(USERS).findOne({ email });
 
         if (existingUser) {
-            return NextResponse.json({ error: 'User already exists' }, { status: 400 });
+            return NextResponse.json({ error: 'User already registered!' }, { status: 400 });
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        const newUser = {
+        const newUser: User = {
             name,
             email,
             password: hashedPassword,
-            userType, 
-            createdAt: new Date(),
+            account_type: userType, 
+            created_at: new Date(),
         };
 
-        await db.collection('users').insertOne(newUser);
+        await db.collection(USERS).insertOne(newUser);
 
         console.log('New User Data:', { email, password: hashedPassword });
 
