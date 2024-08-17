@@ -1,9 +1,9 @@
-"use client";
 import React from 'react';
 import DashboardLayout from './layout';
 
 const DashboardPage = () => {
-  return <DashboardLayout />;
+    // Fetch the userdata
+    return <DashboardLayout />;
 };
 
 export default DashboardPage;

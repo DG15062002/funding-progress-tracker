@@ -2,7 +2,8 @@
 
 import useSWR from 'swr';
 import React from 'react';
-import TableComponent from './dashboard/TableComponent'; 
+import TableComponent from './dashboard/TableComponent';
+import { UserEmbed } from './types/database';
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 const Page: React.FC = () => {
@@ -14,17 +15,18 @@ const Page: React.FC = () => {
     );
 };
 export default function Home() {
-    const { data, error } = useSWR('/api/dashboard', fetcher);
+    // Fetch the userdata
+    const { data, error } = useSWR('/api/auth/userdata', fetcher);
 
-    if (error) return <div>Failed to load</div>;
-    if (!data) return <div>Loading...</div>;
+    if (error) {
+        return <div>Failed to load user data</div>;
+    }
 
-    console.log(data);
+    if (!data) return <div>Loading userdata...</div>;
 
-    return (
-        <div>
-            <h1>Data</h1>
-            <ul>Data loaded successfully! Check console logs</ul>
-        </div>
-    );
+    const user = data as UserEmbed;
+
+    console.log('loaded session data', user);
+
+    return <></>;
 }

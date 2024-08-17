@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import * as jose from 'jose';
+import jwt from 'jsonwebtoken';
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
@@ -35,9 +36,9 @@ export async function middleware(request: NextRequest) {
         console.log('Token is valid, proceeding to next middleware or route.');
         return NextResponse.next();
     } catch (error) {
-        if (error instanceof jwt.TokenExpiredError) {
+        if (error instanceof jose.errors.JWTExpired) {
             console.error('Token has expired, redirecting to home page.');
-        } else if (error instanceof jwt.JsonWebTokenError) {
+        } else if (error instanceof jose.errors.JWTInvalid) {
             console.error('Invalid token, redirecting to login page.', error);
         } else {
             console.error(

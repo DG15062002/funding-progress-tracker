@@ -34,7 +34,7 @@ export default function Register() {
 
         if (res.status === 201) {
             setMessage('Registration successful!');
-            router.push('/dashboard');
+            setTimeout(() => router.push('/dashboard'), 2500);
         } else {
             setMessage(`Error: ${data.error}`);
         }

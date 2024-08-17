@@ -5,7 +5,12 @@ export async function POST() {
 
     response.cookies.set('token', '', {
         httpOnly: true,
-        maxAge: -1, 
+        maxAge: -1,
+    });
+
+    response.cookies.set('userdata', '', {
+        httpOnly: true,
+        maxAge: -1,
     });
 
     return response;
