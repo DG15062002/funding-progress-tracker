@@ -44,6 +44,12 @@ export const safelyFilterEmbeds = (doc: WithId<Document>) => {
     return buffer as FundingRequest;
 };
 
+export const safelyFilterEmbedsForUsers = (doc: WithId<Document>) => {
+    let buffer: unknown = doc;
+    delete buffer?.password;
+    return buffer as UserEmbed;
+};
+
 /**
  * Update - Ash - Safely export dates to mongodb
  */
