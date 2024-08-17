@@ -11,7 +11,7 @@ export default function Home() {
     if (!data) return <div>Loading...</div>;
 
     console.log(data);
-    
+
     return (
         <div>
             <h1>Data</h1>

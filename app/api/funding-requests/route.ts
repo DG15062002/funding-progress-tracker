@@ -20,7 +20,7 @@ const USERS = process.env.DATABASE_USERS_COLLECTION;
  *
  *     I am using 2 queries, so only the id/email field is required here
  *     @see SearchParameters to filter data results
- * 
+ *
  *     Send user_id if loading funding request from startups/investors
  *     Send id if loading funding request directly by its id
  */
