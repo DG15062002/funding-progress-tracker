@@ -1,7 +1,7 @@
 // app/api/dashboard/route.js
 
 import clientPromise from '@/app/lib/mongodb';
-import { safelyFilterEmbeds } from '@/app/types/database';
+import { safelyFilterEmbeds, safelyImportDates } from '@/app/types/database';
 import { NextResponse } from 'next/server';
 
 const DB = process.env.MONGODB_DATABASE;
@@ -16,7 +16,7 @@ export async function GET() {
         const fundingRequest = db.collection(FR).find().map(safelyFilterEmbeds);
 
         const data = await fundingRequest.toArray();
-        return NextResponse.json(data);
+        return NextResponse.json(data.map(safelyImportDates));
     } catch (e) {
         console.error(e);
         return NextResponse.json(
