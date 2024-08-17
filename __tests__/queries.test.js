@@ -60,7 +60,7 @@ describe( 'Database query testing for database team', () =>
         {
             const query = {};
             query.status = { $in: ['Pending', 'Rejected'] };
-            date_today= "2013-09-12T20:15:31Z";//assuming that today's date is 12th Sept 2023.
+            date_today= "2013-09-12T20:15:31Z";//assuming that today's date is 12th Sept 2013.
             query.deadline_date= { $gte: date_today};
             const fundingRequest = db.collection( FR ).find(query);    
             const data = await fundingRequest.toArray();

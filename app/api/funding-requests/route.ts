@@ -34,7 +34,7 @@ export async function GET(request: Request) {
         if (onlyUpcoming) {
             const today = new Date().toISOString();
             query.deadline_date = {$gte: today};
-            query.status = { $in: ['pending', 'rejected'] };
+            query.status = { $in: ['Pending', 'Rejected'] };
         }
 
         const data = await db.collection(FR).find(query).map(safelyFilterEmbeds).toArray();

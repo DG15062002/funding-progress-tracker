@@ -10,7 +10,7 @@ export async function GET() {
         const client = await clientPromise;
         const db = client.db(DB);
 
-        const data = await db.collection(USERS).find({account_type: 'investor'}).map(safelyFilterEmbeds).toArray();
+        const data = await db.collection(USERS).find({account_type: 'Investor'}).map(safelyFilterEmbeds).toArray();
 
         return NextResponse.json(data);
     } catch (e) {
