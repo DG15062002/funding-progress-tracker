@@ -38,10 +38,22 @@ describe( 'Database query testing for database team', () =>
         const fundingRequest = db.collection( FR ).find( {} );
 
         const data = await fundingRequest.toArray();
-        console.log( data );
+        //console.log( data );
 
         expect( data ).toBeInstanceOf( Array );
     } );
+
+    it( 'Query to load all pending funding requests for all investors', async () =>
+        {
+            const query = {};
+            query.status = 'Pending';
+
+            const fundingRequest = db.collection( FR ).find(query);    
+            const data = await fundingRequest.toArray();
+            console.log( data );
+    
+            expect( data ).toBeInstanceOf( Array );
+        } );
 
     it( 'Query to load funding requests that are not Completed for a particular investor', async () =>
         {
@@ -51,7 +63,7 @@ describe( 'Database query testing for database team', () =>
 
             const fundingRequest = db.collection( FR ).find(query);    
             const data = await fundingRequest.toArray();
-            console.log( data );
+            //console.log( data );
     
             expect( data ).toBeInstanceOf( Array );
         } );
@@ -64,7 +76,7 @@ describe( 'Database query testing for database team', () =>
             query.deadline_date= { $gte: date_today};
             const fundingRequest = db.collection( FR ).find(query);    
             const data = await fundingRequest.toArray();
-            console.log( data );
+            //console.log( data );
     
             expect( data ).toBeInstanceOf( Array );
         } );
@@ -75,7 +87,7 @@ describe( 'Database query testing for database team', () =>
             const fundingRequest = db.collection( USERS ).find(query);
     
             const data = await fundingRequest.toArray();
-            console.log( data );
+            //console.log( data );
     
             expect( data ).toBeInstanceOf( Array );
         } );
