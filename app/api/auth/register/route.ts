@@ -16,7 +16,10 @@ export async function POST(request: Request) {
         const existingUser = await db.collection(USERS).findOne({ email });
 
         if (existingUser) {
-            return NextResponse.json({ error: 'User already registered!' }, { status: 400 });
+            return NextResponse.json(
+                { error: 'User already registered!' },
+                { status: 400 },
+            );
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
@@ -25,7 +28,7 @@ export async function POST(request: Request) {
             name,
             email,
             password: hashedPassword,
-            account_type: userType, 
+            account_type: userType,
             created_at: new Date(),
         };
 
@@ -33,9 +36,15 @@ export async function POST(request: Request) {
 
         console.log('New User Data:', { email, password: hashedPassword });
 
-        return NextResponse.json({ message: 'User registered successfully' }, { status: 201 });
+        return NextResponse.json(
+            { message: 'User registered successfully' },
+            { status: 201 },
+        );
     } catch (e) {
         console.error(e);
-        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+        return NextResponse.json(
+            { error: 'Internal Server Error' },
+            { status: 500 },
+        );
     }
 }
