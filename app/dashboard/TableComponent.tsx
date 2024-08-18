@@ -24,12 +24,16 @@ const TableComponent: React.FC = () => {
     }
 
     const { data, error } = useSWR(
-        `/api/funding-requests/?email=${userDataCookie.data?.email ?? ''}`,
-        fetcher,
+        () => `/api/funding-requests/?email=${userDataCookie.data?.email ?? ''}`,
+        fetcher
     );
 
     if (error) return <div>Failed to load funding requests</div>;
     if (!data) return <div>Loading...</div>;
+
+    if (data.length === 0) {
+        return <div>You have no funding data</div>;
+    }
 
     return (
         <StyledTableWrapper>
