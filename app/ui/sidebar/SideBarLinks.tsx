@@ -26,9 +26,9 @@ export default function NavLinks() {
                     <Link
                         key={link.name}
                         href={link.href}
-                        className="flex h-[48px] grow items-center justify-center gap-2 rounded-md bg-[color:var(--surface-color)] p-3 text-sm font-medium hover:bg-[color:var(--primary-color)] hover:text-[color:var(--on-primary-color)] md:flex-none md:justify-start md:p-2 md:px-3"
+                        className="flex h-[48px] grow items-center justify-center gap-6 rounded-md bg-[color:var(--surface-color)] p-3 text-sm font-medium hover:bg-[color:var(--primary-color)] hover:text-[color:var(--on-primary-color)] md:flex-none md:justify-start md:p-2 md:px-3 my-6"
                     >
-                        <LinkIcon className="w-6 text-[color:var(--foreground-rgb)]" />
+                        <LinkIcon className="w-6 h-6 max-w-[24px] max-h-[24px] flex-shrink-0 text-[color:var(--foreground-rgb)]" />
                         <p className="hidden md:block text-[color:var(--foreground-rgb)]">
                             {link.name}
                         </p>
