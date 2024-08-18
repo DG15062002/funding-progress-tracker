@@ -93,10 +93,10 @@ export default function Login() {
                 <div className={styles['image-container']}>
                     <Image
                         className={styles['image-right']}
-                        src="/images/footer.png"
+                        src="/images/right-aligned.png"
                         alt=""
-                        width={526}
-                        height={243}
+                        width={696}
+                        height={285}
                     />
                 </div>
             </div>
