@@ -146,7 +146,6 @@ export async function POST(request: Request) {
         // const nextSNo = lastRequest.length > 0 ? lastRequest[0]._id + 1 : 1;
 
         const newRequest: FundingRequest = {
-            _id: '',
             startup: email,
             investor: email,
             amount_requested: amount,
