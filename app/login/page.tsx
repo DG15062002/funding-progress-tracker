@@ -35,7 +35,7 @@ export default function Login() {
 
     return (
         <div className={styles['page-container']}>
-            <div className={styles['container']}>
+            <div className={styles['container-top']}>
                 <Image
                     className={styles['image']}
                     src="/images/title.png"
@@ -43,54 +43,59 @@ export default function Login() {
                     width={526}
                     height={209}
                 />
-                <div className={styles['form-container']}>
-                    <form
-                        onSubmit={handleLogin}
-                        className={styles['form']}
-                    >
-                        <input
-                            type="email"
-                            placeholder="Email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            required
-                            className={styles['input']}
-                        />
-                        <input
-                            type="password"
-                            placeholder="Password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                            className={styles['input']}
-                        />
-                        <button
-                            type="submit"
-                            className={styles['button']}
-                        >
-                            Login
-                        </button>
-                    </form>
-                    <p className={styles['message']}>{message}</p>
-                    <p>
-                        Not already registered?{' '}
-                        <Link
-                            href="/register"
-                            className={styles['link']}
-                        >
-                            Register here
-                        </Link>
-                    </p>
-                </div>
             </div>
-            <div className={styles['image-container']}>
-                <Image
-                    className={styles['image']}
-                    src="/images/footer.png"
-                    alt=""
-                    width={526}
-                    height={243}
-                />
+            <div className={styles['row-container']}>
+                <div className={styles['container']}>
+                    <div className={styles['form-container']}>
+                        <h1 className="text-2xl mb-6">Login</h1>
+                        <form
+                            onSubmit={handleLogin}
+                            className={styles['form']}
+                        >
+                            <input
+                                type="email"
+                                placeholder="Email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                required
+                                className={styles['input']}
+                            />
+                            <input
+                                type="password"
+                                placeholder="Password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                                className={styles['input']}
+                            />
+                            <button
+                                type="submit"
+                                className={styles['button']}
+                            >
+                                Login
+                            </button>
+                        </form>
+                        <p className={styles['message']}>{message}</p>
+                        <p>
+                            Not already registered?{' '}
+                            <Link
+                                href="/register"
+                                className={styles['link']}
+                            >
+                                Register here
+                            </Link>
+                        </p>
+                    </div>
+                </div>
+                <div className={styles['image-container']}>
+                    <Image
+                        className={styles['image-right']}
+                        src="/images/footer.png"
+                        alt=""
+                        width={526}
+                        height={243}
+                    />
+                </div>
             </div>
         </div>
     );

@@ -5,25 +5,39 @@
     justify-content: center;
     min-height: 100vh;
     background-color: #091d3a;
-    gap: 1rem;
+}
+
+.container-top {
+    max-width: 400px;
 }
 
 .container {
     width: 100%;
     max-width: 400px;
-    margin: 0 auto;
     background-color: #1a202c;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.row-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    width: 100%;
+    align-items: center;
 }
 
 .image-container {
-    flex-direction: column;
-    align-items: center;
     justify-content: center;
-    max-width: 75%;
-    aspect-ratio: 2.17;
-    margin-top: 16px;
-    margin-bottom: 16px;
-    background-color: #1a202c;
+    align-items: center;
+    flex-direction: column;
+    max-width: 50%;
+}
+
+.image-right {
+    width: 100%;
+    max-width: 400px;
+    height: auto; /* Maintain aspect ratio */
 }
 
 .image {
