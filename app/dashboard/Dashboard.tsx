@@ -2,7 +2,7 @@
 import React from 'react';
 import { DashboardContainer, Card, TableCard, Title } from './DashboardStyles';
 import TableComponent from './TableComponent';
-import FundingStatsCard from './FundingStatsCard'
+import FundingStatsCard from './FundingStatsCard';
 
 const Dashboard: React.FC = () => {
     return (
