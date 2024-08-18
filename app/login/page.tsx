@@ -87,7 +87,9 @@ export default function Login() {
                         </p>
                     </div>
                 </div>
-                <div className={styles['separator']}><></></div>
+                <div className={styles['separator']}>
+                    <></>
+                </div>
                 <div className={styles['image-container']}>
                     <Image
                         className={styles['image-right']}

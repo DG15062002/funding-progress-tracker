@@ -18,6 +18,7 @@ export const DashboardContainer = styled.div`
 
 export const Card = styled.div`
     background: #f4f4f4;
+    color: #000;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     padding: 20px;

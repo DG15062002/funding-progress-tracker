@@ -38,7 +38,7 @@
     opacity: 0.5;
     z-index: 10;
     left: 51.5%;
-    transform: translateX(-50%)
+    transform: translateX(-50%);
 }
 
 .image-container {
