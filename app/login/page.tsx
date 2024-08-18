@@ -34,7 +34,7 @@ export default function Login() {
     };
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-900">
+        <div className={styles['page-container']}>
             <div className={styles['container']}>
                 <Image
                     className={styles['image']}
@@ -82,6 +82,8 @@ export default function Login() {
                         </Link>
                     </p>
                 </div>
+            </div>
+            <div className={styles['image-container']}>
                 <Image
                     className={styles['image']}
                     src="/images/footer.png"
