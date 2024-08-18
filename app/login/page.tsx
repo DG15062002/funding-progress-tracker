@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import styles from './login.module.css';
+import Image from 'next/image';
 
 export default function Login() {
     const [email, setEmail] = useState('');
@@ -33,46 +34,69 @@ export default function Login() {
     };
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-gray-100">
-            <div className={styles['form-container']}>
-                <h1 className={styles['title']}>Login</h1>
-                <form
-                    onSubmit={handleLogin}
-                    className={styles['form']}
-                >
-                    <input
-                        type="email"
-                        placeholder="Email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                        className={styles['input']}
+        <div className={styles['page-container']}>
+            <div className={styles['container-top']}>
+                <Image
+                    className={styles['image']}
+                    src="/images/title.png"
+                    alt=""
+                    width={526}
+                    height={209}
+                />
+            </div>
+            <div className={styles['row-container']}>
+                <div className={styles['container']}>
+                    <div className={styles['form-container']}>
+                        <h1 className="text-2xl mb-6">Login</h1>
+                        <form
+                            onSubmit={handleLogin}
+                            className={styles['form']}
+                        >
+                            <input
+                                type="email"
+                                placeholder="Email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                required
+                                className={styles['input']}
+                            />
+                            <input
+                                type="password"
+                                placeholder="Password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                                className={styles['input']}
+                            />
+                            <button
+                                type="submit"
+                                className={styles['button']}
+                            >
+                                Login
+                            </button>
+                        </form>
+                        <p className={styles['message']}>{message}</p>
+                        <p>
+                            Not already registered?{' '}
+                            <Link
+                                href="/register"
+                                className={styles['link']}
+                            >
+                                Register here
+                            </Link>
+                        </p>
+                    </div>
+                </div>
+                <div className={styles['separator']}><></></div>
+                <div className={styles['image-container']}>
+                    <Image
+                        className={styles['image-right']}
+                        src="/images/footer.png"
+                        alt=""
+                        width={526}
+                        height={243}
                     />
-                    <input
-                        type="password"
-                        placeholder="Password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                        className={styles['input']}
-                    />
-                    <button
-                        type="submit"
-                        className={styles['button']}
-                    >
-                        Login
-                    </button>
-                </form>
-                <p className={styles['message']}>{message}</p>
-                <p>
-                    Not already registered?{' '}
-                    <Link
-                        href="/register"
-                        className={styles['link']}
-                    >
-                        Register here
-                    </Link>
-                </p>
+                </div>
             </div>
         </div>
     );
