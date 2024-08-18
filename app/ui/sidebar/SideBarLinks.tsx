@@ -12,7 +12,7 @@ const links = [
     { name: 'Home', href: '/dashboard', icon: HomeIcon },
     {
         name: 'New funding request',
-        href: '/dashboard/new_request',
+        href: '/new_request',
         icon: DocumentDuplicateIcon,
     },
 ];

@@ -129,3 +129,107 @@ export async function GET(request: Request) {
         );
     }
 }
+
+/**
+ * Create a new funding request
+ */
+export async function POST(request: Request) {
+    try {
+        const client = await clientPromise;
+        const db = client.db(DB);
+
+        const { email, amount, description, daysDue } = await request.json();
+        const startupEmail = ''; // Replace with logic to get startup email if needed
+
+        // Calculate the next serial number
+        const lastRequest = await db.collection(FR).find().sort({ _id: -1 }).limit(1).toArray();
+        // const nextSNo = lastRequest.length > 0 ? lastRequest[0]._id + 1 : 1;
+
+        const newRequest: FundingRequest = {
+            startup: email,
+            investor: email,
+            amount_requested: amount,
+            status: 'Pending',
+            description,
+            request_date: new Date().toISOString(),
+            deadline_date: new Date(new Date().setDate(new Date().getDate() + parseInt(daysDue, 10))).toISOString(),
+            investor_comments: '',
+        };
+
+        await db.collection(FR).insertOne(newRequest);
+        return NextResponse.json(newRequest);
+    } catch (e) {
+        console.error(e);
+        return NextResponse.json(
+            { error: 'Internal Server Error' },
+            { status: 500 },
+        );
+    }
+}
+
+/**
+ * Update a funding request's investor comments
+ */
+export async function PATCH(request: Request) {
+    try {
+        const client = await clientPromise;
+        const db = client.db(DB);
+
+        const { id, investorComments } = await request.json();
+
+        const result = await db.collection(FR).updateOne(
+            { _id: id },
+            { $set: { investor_comments: investorComments } }
+        );
+
+        if (result.matchedCount === 0) {
+            return NextResponse.json(
+                { error: `Funding request ${id} not found` },
+                { status: 400 }
+            );
+        }
+
+        return NextResponse.json({ message: 'Investor comments updated successfully' });
+    } catch (e) {
+        console.error(e);
+        return NextResponse.json(
+            { error: 'Internal Server Error' },
+            { status: 500 },
+        );
+    }
+}
+
+/**
+ * Update a funding request's status
+ */
+export async function PUT(request: Request) {
+    try {
+        const client = await clientPromise;
+        const db = client.db(DB);
+
+        const { id } = new URL(request.url).searchParams;
+        const approved = new URL(request.url).searchParams.get('approved');
+
+        const status = approved === 'true' ? 'Completed' : 'Rejected';
+
+        const result = await db.collection(FR).updateOne(
+            { _id: id },
+            { $set: { status } }
+        );
+
+        if (result.matchedCount === 0) {
+            return NextResponse.json(
+                { error: `Funding request ${id} not found` },
+                { status: 400 }
+            );
+        }
+
+        return NextResponse.json({ message: `Funding request status updated to ${status}` });
+    } catch (e) {
+        console.error(e);
+        return NextResponse.json(
+            { error: 'Internal Server Error' },
+            { status: 500 },
+        );
+    }
+}
