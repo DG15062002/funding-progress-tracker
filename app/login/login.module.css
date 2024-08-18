@@ -25,6 +25,20 @@
     justify-content: space-evenly;
     width: 100%;
     align-items: center;
+    height: auto;
+    background-color: #091d3a;
+}
+
+.separator {
+    position: absolute;
+    width: 1px;
+    border-radius: 1px;
+    height: 50%;
+    background-color: white;
+    opacity: 0.5;
+    z-index: 10;
+    left: 51.5%;
+    transform: translateX(-50%)
 }
 
 .image-container {
