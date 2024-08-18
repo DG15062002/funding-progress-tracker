@@ -25,17 +25,17 @@ const FundingStatsCard: React.FC = () => {
         isStartup?(
           <>
             <h1>Welcome, Startup {userDataCookie.data?.name}</h1>
-            <h1>Here are the details on your funding status:</h1>
-            <h1>Funding Amount Requested: {data?.total}</h1>
-            <h1>Funding Amount Approved: {data?.Completed}</h1>
-            <h1>Funding Amount Still Pending Action: {data?.Pending}</h1>
+            <h1>Here is your funding progress so far:</h1>
+            <h1>Total funding Requested: {data?.total}</h1>
+            <h1>Total funding Approved: {data?.Completed}</h1>
+            <h1>Funding still waiting for Investor's decision: {data?.Pending}</h1>
           </>
         ) : (
           <>
             <h1>Welcome, Investor {userDataCookie.data?.name}</h1>
-            <h1>Here are the details on your investments:</h1>
+            <h1>Here are your investment details:</h1>
             <h1>Total Funding Provided: {data?.Completed}</h1>
-            <h1>Pending Funding Requests Amount: {data?.Pending}</h1>
+            <h1>Funding still waiting for your decision: {data?.Pending}</h1>
           </>
         )
       }
