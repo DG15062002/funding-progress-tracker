@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import styles from './login.module.css';
+import Image from 'next/image';
 
 export default function Login() {
     const [email, setEmail] = useState('');
@@ -33,46 +34,61 @@ export default function Login() {
     };
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-gray-100">
-            <div className={styles['form-container']}>
-                <h1 className={styles['title']}>Login</h1>
-                <form
-                    onSubmit={handleLogin}
-                    className={styles['form']}
-                >
-                    <input
-                        type="email"
-                        placeholder="Email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                        className={styles['input']}
-                    />
-                    <input
-                        type="password"
-                        placeholder="Password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                        className={styles['input']}
-                    />
-                    <button
-                        type="submit"
-                        className={styles['button']}
+        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-900">
+            <div className={styles['container']}>
+                <Image
+                    className={styles['image']}
+                    src="/images/title.png"
+                    alt=""
+                    width={526}
+                    height={209}
+                />
+                <div className={styles['form-container']}>
+                    <form
+                        onSubmit={handleLogin}
+                        className={styles['form']}
                     >
-                        Login
-                    </button>
-                </form>
-                <p className={styles['message']}>{message}</p>
-                <p>
-                    Not already registered?{' '}
-                    <Link
-                        href="/register"
-                        className={styles['link']}
-                    >
-                        Register here
-                    </Link>
-                </p>
+                        <input
+                            type="email"
+                            placeholder="Email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                            className={styles['input']}
+                        />
+                        <input
+                            type="password"
+                            placeholder="Password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                            className={styles['input']}
+                        />
+                        <button
+                            type="submit"
+                            className={styles['button']}
+                        >
+                            Login
+                        </button>
+                    </form>
+                    <p className={styles['message']}>{message}</p>
+                    <p>
+                        Not already registered?{' '}
+                        <Link
+                            href="/register"
+                            className={styles['link']}
+                        >
+                            Register here
+                        </Link>
+                    </p>
+                </div>
+                <Image
+                    className={styles['image']}
+                    src="/images/footer.png"
+                    alt=""
+                    width={526}
+                    height={243}
+                />
             </div>
         </div>
     );

@@ -1,11 +1,25 @@
+.container {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    background-color: #1a202c;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.image {
+    width: 100%;
+    height: auto; /* Maintain aspect ratio */
+}
+
 .form-container {
-    background: white;
+    background-color: #1a202c;
     padding: 2rem;
     border-radius: 10px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     width: 100%;
-    max-width: 400px;
-    margin: 20px;
+    margin-bottom: 20px;
+    margin-top: 5px;
     text-align: center;
 }
 
@@ -20,37 +34,48 @@
     margin-bottom: 1rem;
     padding: 0.75rem;
     border-radius: 5px;
-    border: 1px solid #ccc;
+    border: 1px solid #333;
     font-size: 1rem;
     width: 100%;
+    background-color: #2b2b2b;
+    color: #e0e0e0;
+}
+
+.input:focus,
+.select:focus {
+    border-color: #6200ea;
+    outline: none;
 }
 
 .button {
-    background-color: #0070f3;
+    background-color: #6200ea;
     color: white;
     border: none;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition:
+        background-color 0.3s ease,
+        transform 0.2s ease;
 }
 
 .button:hover {
-    background-color: #005bb5;
+    background-color: #3700b3;
+    transform: translateY(-2px);
 }
 
 .title {
     margin-bottom: 1.5rem;
     font-size: 1.5rem;
-    color: #333;
+    color: #e0e0e0;
 }
 
 .message {
     margin-top: 1rem;
     font-size: 1rem;
-    color: #0070f3;
+    color: #6200ea;
 }
 
 .link {
-    color: #0070f3;
+    color: #6200ea;
     text-decoration: none;
     margin-top: 1rem;
     display: block;
